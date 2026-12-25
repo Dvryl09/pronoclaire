@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PronoClair — Pronostics foot transparents</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --win: #10b981;
+      --loss: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 1.5rem 1rem; max-width: 850px; margin: auto; line-height: 1.5; }
+    header { text-align: center; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.8rem; color: var(--accent); }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.5rem; }
+    .stat-box { background: var(--card); padding: 1rem; border-radius: 10px; text-align: center; }
+    .stat-val { font-size: 1.4rem; font-weight: bold; }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; margin-bottom: 1rem; }
+    .tabs { display: flex; gap: 0.5rem; }
+    button, select { background: var(--card); color: var(--text); border: 1px solid #334155; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+    button.active { background: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .match-card { background: var(--card); padding: 1rem; border-radius: 10px; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-left: 4px solid transparent; }
+    .match-card.won { border-left-color: var(--win); }
+    .match-card.lost { border-left-color: var(--loss); }
+    .meta { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .teams { font-weight: 600; font-size: 1.05rem; }
+    .xg { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .pick-box { text-align: right; min-width: 95px; }
+    .pick { display: inline-block; background: #334155; padding: 0.3rem 0.6rem; border-radius: 6px; font-weight: bold; font-size: 0.95rem; }
+    .prob { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .badge-win { color: var(--win); font-weight: bold; }
+    .badge-loss { color: var(--loss); font-weight: bold; }
+    footer { text-align: center; font-size: 0.75rem; color: var(--muted); margin-top: 2rem; border-top: 1px solid #1e293b; padding-top: 1rem; }
+    #status { text-align: center; color: var(--muted); padding: 2rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>PronoClair</h1>
+  <p class="subtitle">Pronostics foot calculés automatiquement, résultats affichés sans tri.</p>
+</header>
+
+<div class="stats">
+  <div class="stat-box"><div class="stat-val" id="stat-done">–</div><div class="stat-lbl">terminés</div></div>
+  <div class="stat-box"><div class="stat-val" id="stat-rate">–</div><div class="stat-lbl">réussite</div></div>
+  <div class="stat-box"><div class="stat-val" id="stat-upcoming">–</div><div class="stat-lbl">à venir</div></div>
+</div>
+
+<div class="controls">
+  <div class="tabs">
+    <button id="tab-upcoming" class="active" onclick="setTab('upcoming')">À venir</button>
+    <button id="tab-results" onclick="setTab('results')">Résultats</button>
+  </div>
+  <select id="league-filter" onchange="render()">
+    <option value="ALL">Toutes les ligues</option>
+  </select>
+</div>
+
+<div id="status">Chargement…</div>
+<div id="list"></div>
+
+<footer>
+  <p>18+ · Estimations statistiques, aucun gain garanti. Les paris peuvent entraîner une dépendance : ne misez que ce que vous pouvez perdre.</p>
+  <p style="margin-top:0.3rem;">Données : <a href="https://www.football-data.org/" target="_blank" style="color:var(--accent)">football-data.org</a> · Mis à jour : <span id="last-update">–</span></p>
+</footer>
+
+<script>
+  let allMatches = [];
+  let currentTab = 'upcoming';
+
+  async function init() {
+    try {
+      const res = await fetch('data.json?t=' + Date.now());
+      const data = await res.json();
+      document.getElementById('last-update').textContent = data.updated ? new Date(data.updated).toLocaleString('fr-FR') : 'En attente';
+      
+      allMatches = Object.values(data.matches || {});
+      const done = allMatches.filter(m => 'won' in m);
+      const upcoming = allMatches.filter(m => !('won' in m));
+      const wins = done.filter(m => m.won).length;
+
+      document.getElementById('stat-done').textContent = done.length;
+      document.getElementById('stat-rate').textContent = done.length ? Math.round((wins / done.length) * 100) + '%' : '–';
+      document.getElementById('stat-upcoming').textContent = upcoming.length;
+
+      const leagues = [...new Set(allMatches.map(m => m.league))].sort();
+      const select = document.getElementById('league-filter');
+      leagues.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = l; opt.textContent = l;
+        select.appendChild(opt);
+      });
+
+      document.getElementById('status').style.display = 'none';
+      render();
+    } catch (e) {
+      document.getElementById('status').textContent = 'Erreur de chargement des données.';
+    }
+  }
+
+  function setTab(tab) {
+    currentTab = tab;
+    document.getElementById('tab-upcoming').classList.toggle('active', tab === 'upcoming');
+    document.getElementById('tab-results').classList.toggle('active', tab === 'results');
+    render();
+  }
+
+  function render() {
+    const league = document.getElementById('league-filter').value;
+    const list = document.getElementById('list');
+    list.innerHTML = '';
+
+    let filtered = allMatches.filter(m => currentTab === 'results' ? 'won' in m : !('won' in m));
+    if (league !== 'ALL') filtered = filtered.filter(m => m.league === league);
+
+    filtered.sort((a, b) => currentTab === 'upcoming' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
+
+    if (!filtered.length) {
+      list.innerHTML = '<div id="status">Aucun match dans cette catégorie.</div>';
+      return;
+    }
+
+    filtered.forEach(m => {
+      const dateStr = new Date(m.date).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      const cardClass = 'won' in m ? (m.won ? 'match-card won' : 'match-card lost') : 'match-card';
+      const scoreHtml = 'score' in m ? ` · <strong>${m.score[0]} - ${m.score[1]}</strong>` : '';
+      const statusHtml = 'won' in m ? (m.won ? '<div class="prob badge-win">✔ Gagné</div>' : '<div class="prob badge-loss">✘ Perdu</div>') : `<div class="prob">${Math.round(m.prob * 100)}% prob.</div>`;
+
+      list.innerHTML += `
+        <div class="${cardClass}">
+          <div>
+            <div class="meta">${m.league} · ${dateStr}${scoreHtml}</div>
+            <div class="teams">${m.home} vs ${m.away}</div>
+            <div class="xg">xG : ${m.xg[0]} - ${m.xg[1]} · 1N2 (${Math.round(m.p1n2[0]*100)}% / ${Math.round(m.p1n2[1]*100)}% / ${Math.round(m.p1n2[2]*100)}%)</div>
+          </div>
+          <div class="pick-box">
+            <div class="pick">${m.pick}</div>
+            ${statusHtml}
+          </div>
+        </div>`;
+    });
+  }
+
+  init();
+</script>
+</body>
+</html>
