@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T13:08:36+00:00",
+ "updated": "2026-12-31T18:59:07+00:00",
  "matches": {
   "560702": {
    "date": "2026-12-26T12:30:00Z",
@@ -2038,6 +2038,278 @@
     0.418,
     0.22,
     0.362
+   ]
+  },
+  "564816": {
+   "date": "2027-01-10T15:15:00Z",
+   "league": "La Liga",
+   "home": "Espanyol",
+   "away": "Real Betis",
+   "pick": "+1.5",
+   "prob": 0.689,
+   "xg": [
+    1.25,
+    1.14
+   ],
+   "p1n2": [
+    0.388,
+    0.277,
+    0.335
+   ]
+  },
+  "564817": {
+   "date": "2027-01-10T15:15:00Z",
+   "league": "La Liga",
+   "home": "Valencia",
+   "away": "Málaga",
+   "pick": "1N",
+   "prob": 0.794,
+   "xg": [
+    1.69,
+    0.93
+   ],
+   "p1n2": [
+    0.553,
+    0.241,
+    0.206
+   ]
+  },
+  "564808": {
+   "date": "2027-01-10T17:30:00Z",
+   "league": "La Liga",
+   "home": "Athletic",
+   "away": "Villarreal",
+   "pick": "+1.5",
+   "prob": 0.741,
+   "xg": [
+    1.46,
+    1.18
+   ],
+   "p1n2": [
+    0.434,
+    0.259,
+    0.308
+   ]
+  },
+  "558449": {
+   "date": "2027-01-10T14:00:00Z",
+   "league": "Serie A",
+   "home": "Fiorentina",
+   "away": "Lecce",
+   "pick": "1N",
+   "prob": 0.735,
+   "xg": [
+    1.86,
+    1.29
+   ],
+   "p1n2": [
+    0.509,
+    0.226,
+    0.265
+   ]
+  },
+  "558454": {
+   "date": "2027-01-10T14:00:00Z",
+   "league": "Serie A",
+   "home": "Parma",
+   "away": "Venezia FC",
+   "pick": "1N",
+   "prob": 0.697,
+   "xg": [
+    1.08,
+    0.91
+   ],
+   "p1n2": [
+    0.389,
+    0.308,
+    0.303
+   ]
+  },
+  "558451": {
+   "date": "2027-01-10T17:00:00Z",
+   "league": "Serie A",
+   "home": "Torino",
+   "away": "Atalanta",
+   "pick": "BTTS",
+   "prob": 0.671,
+   "xg": [
+    1.74,
+    1.68
+   ],
+   "p1n2": [
+    0.401,
+    0.226,
+    0.373
+   ]
+  },
+  "565909": {
+   "date": "2027-01-10T14:30:00Z",
+   "league": "Bundesliga",
+   "home": "Bremen",
+   "away": "Union Berlin",
+   "pick": "+2.5",
+   "prob": 0.734,
+   "xg": [
+    2.97,
+    0.85
+   ],
+   "p1n2": [
+    0.801,
+    0.123,
+    0.076
+   ]
+  },
+  "565903": {
+   "date": "2027-01-10T16:30:00Z",
+   "league": "Bundesliga",
+   "home": "HSV",
+   "away": "Leverkusen",
+   "pick": "N2",
+   "prob": 0.799,
+   "xg": [
+    1.2,
+    2.18
+   ],
+   "p1n2": [
+    0.201,
+    0.201,
+    0.597
+   ]
+  },
+  "558783": {
+   "date": "2027-01-10T13:30:00Z",
+   "league": "Eredivisie",
+   "home": "Feyenoord",
+   "away": "PSV",
+   "pick": "BTTS",
+   "prob": 0.763,
+   "xg": [
+    1.59,
+    3.19
+   ],
+   "p1n2": [
+    0.161,
+    0.147,
+    0.691
+   ]
+  },
+  "558784": {
+   "date": "2027-01-10T13:30:00Z",
+   "league": "Eredivisie",
+   "home": "Den Haag",
+   "away": "Telstar",
+   "pick": "N2",
+   "prob": 0.698,
+   "xg": [
+    1.38,
+    1.76
+   ],
+   "p1n2": [
+    0.302,
+    0.232,
+    0.466
+   ]
+  },
+  "558786": {
+   "date": "2027-01-10T15:45:00Z",
+   "league": "Eredivisie",
+   "home": "Groningen",
+   "away": "Go Ahead",
+   "pick": "1N",
+   "prob": 0.683,
+   "xg": [
+    2.55,
+    2.06
+   ],
+   "p1n2": [
+    0.495,
+    0.187,
+    0.317
+   ]
+  },
+  "567404": {
+   "date": "2027-01-10T15:30:00Z",
+   "league": "Liga Portugal",
+   "home": "CD Nacional",
+   "away": "Gil Vicente",
+   "pick": "N2",
+   "prob": 0.77,
+   "xg": [
+    0.79,
+    1.29
+   ],
+   "p1n2": [
+    0.23,
+    0.289,
+    0.481
+   ]
+  },
+  "567407": {
+   "date": "2027-01-10T15:30:00Z",
+   "league": "Liga Portugal",
+   "home": "Alverca",
+   "away": "Marítimo",
+   "pick": "+1.5",
+   "prob": 0.787,
+   "xg": [
+    1.9,
+    1.01
+   ],
+   "p1n2": [
+    0.581,
+    0.222,
+    0.198
+   ]
+  },
+  "567405": {
+   "date": "2027-01-10T18:00:00Z",
+   "league": "Liga Portugal",
+   "home": "Rio Ave",
+   "away": "Moreirense",
+   "pick": "N2",
+   "prob": 0.708,
+   "xg": [
+    1.33,
+    1.75
+   ],
+   "p1n2": [
+    0.292,
+    0.234,
+    0.474
+   ]
+  },
+  "567406": {
+   "date": "2027-01-10T18:00:00Z",
+   "league": "Liga Portugal",
+   "home": "Arouca",
+   "away": "SL Benfica",
+   "pick": "+1.5",
+   "prob": 0.763,
+   "xg": [
+    0.87,
+    1.9
+   ],
+   "p1n2": [
+    0.166,
+    0.218,
+    0.616
+   ]
+  },
+  "567408": {
+   "date": "2027-01-10T18:00:00Z",
+   "league": "Liga Portugal",
+   "home": "Acad. Viseu",
+   "away": "Casa Pia",
+   "pick": "1N",
+   "prob": 0.782,
+   "xg": [
+    1.57,
+    0.91
+   ],
+   "p1n2": [
+    0.528,
+    0.254,
+    0.218
    ]
   }
  }
